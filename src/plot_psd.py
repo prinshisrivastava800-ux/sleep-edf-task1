@@ -33,7 +33,7 @@ def save_psd_plot(raw, subject_id, output_path):
         plt.plot(freqs, mean_db, label=f"{stage} ({len(epochs[stage])} epochs)", color=COLORS[stage])
 
     plt.xlabel("Frequency (Hz)")
-    plt.ylabel("Power Spectral Density (dB)")
+    plt.ylabel("dB re 1 uV^2/Hz")
     plt.title(f"PSD by Sleep Stage (EEG Fpz-Cz) - Subject {subject_id:02d}")
     plt.legend()
     plt.grid(True, alpha=0.3)
