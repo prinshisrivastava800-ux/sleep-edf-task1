@@ -21,8 +21,8 @@ Verified programmatically across Subjects 00, 01, and 02 via `raw.info["sfreq"]`
 
 
 ## Observations: Wake PSD & Cropping
-- Long uncropped Sleep-EDF recordings include extended daytime Wake periods where movement, blinking, and submental EMG/muscle bursts can elevate high-frequency power and flatten stage contrasts.
-- Cropping to ±30 minutes around sleep removes those distant daytime Wake segments before PSD estimation and hypnogram plotting. *(Replace this bullet with your concrete visual finding after inspecting a few raw Wake epochs—e.g., whether high-frequency/EMG bursts were visibly present and how much the 15–30 Hz Wake floor dropped in the regenerated plots.)*
+- Long uncropped Sleep-EDF recordings include extended daytime Wake periods where movement, blinking, and submental EMG/muscle bursts can elevate high-frequency power and flatten stage contrasts. 
+- Cropping to ±30 minutes around sleep reduced the analyzed recordings to 7.01 hours (Subject 00), 9.19 hours (Subject 01), and 8.54 hours (Subject 02), removing the extended daytime Wake segments outside the overnight sleep window. This keeps the Wake PSD and hypnogram focused on pre-sleep and post-sleep epochs rather than long daytime periods where movement and muscle/EMG artifacts can dominate the average, while keeping the N2/N3 spindle peak around 12–15 Hz clearly visible across all three subjects.
 
 ## Generated Figures
 Saved under `figures/` by `python run_all.py`:
@@ -38,3 +38,32 @@ Saved under `figures/` by `python run_all.py`:
    # macOS/Linux:
    source .venv/bin/activate
    pip install -r requirements.txt
+
+## Clean-Clone Verification Output
+Verified in a fresh folder (`sleep-edf-clean-check`) with a new virtual environment (`.venv`), `pip install -r requirements.txt`, and `python run_all.py`:
+
+```text
+[Pre-crop annotations] Verified 153 scored spans (2650 x 30.0 s epochs; max span 30630.0 s)
+=== Subject 00 ===
+Sampling rate: 100.0 Hz
+Nyquist frequency: 50.0 Hz
+Epoch length: 30.0 seconds (verified from pre-crop annotations)
+Cropped duration: 7.01 hours (±30 min around sleep)
+Channels: ['EEG Fpz-Cz', 'EEG Pz-Oz', 'EOG horizontal', 'Resp oro-nasal', 'EMG submental', 'Temp rectal', 'Event marker']
+
+[Pre-crop annotations] Verified 125 scored spans (2802 x 30.0 s epochs; max span 33030.0 s)
+=== Subject 01 ===
+Sampling rate: 100.0 Hz
+Nyquist frequency: 50.0 Hz
+Epoch length: 30.0 seconds (verified from pre-crop annotations)
+Cropped duration: 9.19 hours (±30 min around sleep)
+Channels: ['EEG Fpz-Cz', 'EEG Pz-Oz', 'EOG horizontal', 'Resp oro-nasal', 'EMG submental', 'Temp rectal', 'Event marker']
+
+[Pre-crop annotations] Verified 160 scored spans (2804 x 30.0 s epochs; max span 35100.0 s)
+=== Subject 02 ===
+Sampling rate: 100.0 Hz
+Nyquist frequency: 50.0 Hz
+Epoch length: 30.0 seconds (verified from pre-crop annotations)
+Cropped duration: 8.54 hours (±30 min around sleep)
+Channels: ['EEG Fpz-Cz', 'EEG Pz-Oz', 'EOG horizontal', 'Resp oro-nasal', 'EMG submental', 'Temp rectal', 'Event marker']
+
